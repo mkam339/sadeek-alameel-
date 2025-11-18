@@ -1,318 +1,1234 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قنوات طويق التعليمية | منصة التعليم الإلكتروني</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://js.stripe.com/v3/"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مؤسسة صديق العميل للمقاولات العامة</title>
+    <meta name="description" content="مؤسسة صديق العميل للمقاولات العامة – حدادة وهياكل معدنية، مستودعات، بوابات، مظلات، لوحات إعلانية، كهرباء، تكييف، مقاولات عامة، وإدارة مشاريع كبيرة.">
     <style>
-        /* التنسيقات الأساسية */
+        :root {
+            --primary: #0f3057;
+            --primary-dark: #0b223d;
+            --accent: #c99a2e;
+            --background: #f4f6fb;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --border-radius: 18px;
+            --shadow-soft: 0 18px 45px rgba(15, 48, 87, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: ##55AB77;
-            color: #FFFFFF;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+            background: radial-gradient(circle at top right, #dbeafe 0, #f4f6fb 55%, #eef2ff 100%);
+            color: var(--text);
+            line-height: 1.8;
         }
-        .course-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
-        .test-question {
-            background-color: #FFFFFF;
-            border-left: 4px solid #55AB77;
+
+        ul {
+            list-style: none;
         }
-        /* التنقل */
-        .nav-item:hover {
-            color: #55AB77;
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
         }
-        .nav-item.active {
-            border-bottom: 2px solid #55AB77;
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(15, 48, 87, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 14px 34px rgba(15, 48, 87, 0.45);
         }
-        /* الأزرار */
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+        }
+
+        .brand-sub {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            transition: width 0.22s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-phone {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #111827;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(248, 181, 33, 0.5);
+            font-size: 0.92rem;
+        }
+
+        .nav-phone span {
+            font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            letter-spacing: 0.04em;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 52px 0 40px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(15, 48, 87, 0.06);
+            border: 1px solid rgba(15, 48, 87, 0.08);
+            color: var(--primary-dark);
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+        }
+
+        .hero-badge-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: radial-gradient(circle, #f97316 0, #fbbf24 60%, #f97316 100%);
+            box-shadow: 0 0 0 5px rgba(248, 181, 33, 0.25);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 3vw, 2.6rem);
+            line-height: 1.3;
+            color: #0b1120;
+            margin-bottom: 14px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 0.98rem;
+            color: var(--muted);
+            max-width: 540px;
+            margin-bottom: 20px;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .hero-tag {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            font-size: 0.8rem;
+            color: #374151;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
         .btn-primary {
-            background-color: #55AB77;
-            transition: all 0.3s;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.94rem;
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(248, 181, 33, 0.55);
         }
-        .btn-primary:hover {
-            background-color: #55AB77;
+
+        .btn-outline {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px dashed rgba(15, 48, 87, 0.3);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--primary-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
         }
-        /* لوحة التحكم */
-        .dashboard-sidebar {
-            min-height: calc(100vh - 4rem);
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #4b5563;
         }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
+
+        .hero-meta-item span {
             display: block;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hero-card {
+            position: relative;
+            background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+            border-radius: 32px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-soft);
+            color: #e5e7eb;
+            overflow: hidden;
+            min-height: 260px;
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .hero-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.2);
+            font-size: 0.76rem;
+            color: #a5f3fc;
+            border: 1px solid rgba(45, 212, 191, 0.4);
+        }
+
+        .hero-status {
+            text-align: left;
+            font-size: 0.78rem;
+            color: #9ca3af;
+        }
+
+        .hero-status span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #bbf7d0;
+            font-weight: 600;
+        }
+
+        .hero-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        .hero-card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hero-card-sub {
+            font-size: 0.86rem;
+            color: #9ca3af;
+            margin-bottom: 14px;
+        }
+
+        .hero-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px;
+            font-size: 0.78rem;
+        }
+
+        .hero-list-item {
+            display: flex;
+            gap: 7px;
+            align-items: flex-start;
+        }
+
+        .hero-list-bullet {
+            margin-top: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+        }
+
+        .hero-card-footer {
+            margin-top: 14px;
+            border-top: 1px solid rgba(148, 163, 184, 0.35);
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+        }
+
+        .hero-badge-soft {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(55, 65, 81, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+        }
+
+        /* Sections */
+        section {
+            padding: 32px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .section-kicker {
+            font-size: 0.82rem;
+            color: var(--accent);
+            margin-bottom: 4px;
+            letter-spacing: 0.12em;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .section-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* Cards / layouts */
+        .card {
+            background: var(--card);
+            border-radius: var(--border-radius);
+            padding: 18px 20px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .about-text {
+            font-size: 0.92rem;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .about-bullets {
+            display: grid;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .about-bullet {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+
+        .about-bullet-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .stat-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            flex: 1 1 120px;
+            background: radial-gradient(circle at top right, #eff6ff 0, #ffffff 60%);
+            border-radius: 14px;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            background: rgba(15, 48, 87, 0.05);
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+        }
+
+        .service-card-title {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .service-card-sub {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .service-list {
+            display: grid;
+            gap: 7px;
+            font-size: 0.86rem;
+            color: #111827;
+            padding-right: 4px;
+        }
+
+        .service-list li {
+            position: relative;
+            padding-right: 16px;
+        }
+
+        .service-list li::before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: var(--accent);
+        }
+
+        .badge-soft {
+            display: inline-flex;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            background: rgba(34, 197, 94, 0.08);
+            color: #166534;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            border-radius: 20px;
+            padding: 14px 16px;
+            color: #e5e7eb;
+            font-size: 0.86rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-label {
+            font-size: 0.78rem;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .project-title {
+            font-size: 0.96rem;
+            margin-bottom: 6px;
+        }
+
+        .project-pill {
+            display: inline-flex;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.8);
+            font-size: 0.76rem;
+            margin-top: 6px;
+        }
+
+        .cta-band {
+            margin-top: 12px;
+            padding: 16px 18px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #0f3057, #172554);
+            color: #e5e7eb;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cta-band-text {
+            font-size: 0.9rem;
+        }
+
+        .cta-band-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .cta-btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #111827;
+        }
+
+        .cta-btn-ghost {
+            background: transparent;
+            color: #e5e7eb;
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        /* Why-us */
+        .why-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .why-item {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.86rem;
+            color: #374151;
+        }
+
+        .why-title {
+            font-size: 0.92rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        /* Contact */
+        .contact-card {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: 18px;
+            align-items: center;
+        }
+
+        .contact-main {
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .contact-main p {
+            margin-bottom: 8px;
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 0.92rem;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .contact-value {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(15, 48, 87, 0.06);
+            font-size: 0.8rem;
+            color: #1f2937;
+            margin-top: 4px;
+        }
+
+        .contact-cta {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .contact-note {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .contact-side {
+            background: radial-gradient(circle at top right, #0f172a 0, #020617 70%);
+            border-radius: 20px;
+            padding: 14px 16px;
+            color: #e5e7eb;
+            font-size: 0.84rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-side h3 {
+            font-size: 0.96rem;
+            margin-bottom: 6px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 16px 0 20px;
+            font-size: 0.78rem;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        footer span {
+            color: #e5e7eb;
+        }
+
+        footer .foot-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            background: #020617;
+            border-radius: 18px 18px 0 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .grid-2,
+            .contact-card {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-card {
+                order: -1;
+            }
+
+            .projects-grid,
+            .why-list,
+            .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 26px 0;
+            }
+
+            .hero {
+                padding-top: 32px;
+            }
+
+            .projects-grid,
+            .why-list,
+            .grid-3 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .stat-strip {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- شريط التنقل الرئيسي -->
-    <nav class="bg-white shadow-lg">
-        <div class="container mx-auto px-6 py-3">
-            <div class="flex justify-between items-center">
-                <!-- الشعار -->
-                <div class="flex items-center">
-                    <a href="#" class="text-xl font-bold text-gray-800">
-                        <img src="https://placehold.co/150x50?text=طويق+تعليمي" alt="شعار قنوات طويق التعليمية باللون الأزرق والذهبي" class="h-10">
-                    </a>
-                </div>
-                
-                <!-- عناصر التنقل -->
-                <div class="hidden md:flex items-center space-x-1 space-x-reverse">
-                    <a href="#" class="nav-item py-4 px-6 text-gray-800 hover:text-green-600 transition duration-300 active">الرئيسية</a>
-                    <a href="#courses" class="nav-item py-4 px-6 text-gray-800 hover:text-green-600 transition duration-300">الدورات</a>
-                    <a href="#about" class="nav-item py-4 px-6 text-gray-800 hover:text-green-600 transition duration-300">عن طويق</a>
-                    <a href="#contact" class="nav-item py-4 px-6 text-gray-800 hover:text-green-600 transition duration-300">تواصل معنا</a>
-                </div>
-                
-                <!-- أزرار تسجيل الدخول/التسجيل -->
-                <div class="flex items-center">
-                    <a href="login.html" class="py-2 px-4 text-gray-800 hover:text-white-600 transition duration-300">
-                        <i class="fas fa-sign-in-alt mr-1"></i> تسجيل الدخول
-                    </a>
-                    <a href="register.html" class="py-2 px-4 bg-green-600 text-white rounded hover:bg-white-700 transition duration-300">
-                        <i class="fas fa-user-plus mr-1"></i> حساب جديد
-                    </a>
-                </div>
-                
-                <!-- زر القائمة المختصرة للأجهزة الصغيرة -->
-                <button class="md:hidden focus:outline-none" id="menuBtn">
-                    <i class="fas fa-bars text-green-800 text-xl"></i>
-                </button>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <div class="brand">
+                <div class="brand-title">صديق العميل</div>
+                <div class="brand-sub">للمقاولات العامة – نُتقن التفاصيل… ونلتزم بالتسليم</div>
             </div>
-            
-            <!-- القائمة المختصرة -->
-            <div class="md:hidden hidden" id="mobileMenu">
-                <a href="#" class="block py-2 px-4 text-gray-800 hover:bg-green-100">الرئيسية</a>
-                <a href="#courses" class="block py-2 px-4 text-gray-800 hover:bg-green-100">الدورات</a>
-                <a href="#about" class="block py-2 px-4 text-gray-800 hover:bg-green-100">عن طويق</a>
-                <a href="#contact" class="block py-2 px-4 text-gray-800 hover:bg-green-100">تواصل معنا</a>
-                <a href="login.html" class="block py-2 px-4 text-gray-800 hover:bg-green-100">تسجيل الدخول</a>
-                <a href="register.html" class="block py-2 px-4 text-gray-800 hover:bg-green-100">حساب جديد</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- قسم البطل (Hero Section) -->
-    <section class="bg-gradient-to-r from-green-600 to-green-800 text-green py-20">
-        <div class="container mx-auto px-6 text-center">
-            <h1 class="text-4xl font-bold mb-6">طويق التعليمية .. رحلة التميز تبدأ من هنا</h1>
-            <p class="text-xl mb-8">منصة تعليمية متكاملة تقدم أفضل الدورات والبرامج التدريبية بأسلوب فعّال وممتع</p>
-            <div class="flex justify-center space-x-4 space-x-reverse">
-                <a href="#courses" class="bg-green text-white-600 px-6 py-3 rounded-lg font-semibold hover:bg-green-100 transition duration-300">
-                    <i class="fas fa-book-open mr-2"></i> تصفح الدورات
+            <nav class="nav-links">
+                <a href="#about">من نحن</a>
+                <a href="#vision">الرؤية والرسالة</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#projects">نماذج الأعمال</a>
+                <a href="#management">إدارة المشاريع</a>
+                <a href="#why-us">لماذا نحن</a>
+                <a href="#contact" class="nav-phone">
+                    <span>0568484478</span>
                 </a>
-                <a href="#" class="border-2 border-green px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-600 transition duration-300">
-                    <i class="fas fa-video mr-2"></i> جولة تعريفية
-                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    <span>مؤسسة صديق العميل للمقاولات العامة</span>
+                </div>
+                <h1 class="hero-title">
+                    نضع <span>الحديد والهياكل المعدنية</span> في قلب أعمالنا…
+                    ونحوّل المخططات إلى واقع يبقى.
+                </h1>
+                <p class="hero-sub">
+                    من المستودعات والبوابات إلى المظلات واللوحات الإعلانية، ندعم مشاريعك
+                    بحلول متكاملة تشمل الحدادة، الهياكل المعدنية، الكهرباء، التكييف،
+                    والمقاولات العامة – من الأساس حتى التسليم.
+                </p>
+
+                <div class="hero-tags">
+                    <div class="hero-tag">هياكل ومستودعات معدنية عالية التحمل</div>
+                    <div class="hero-tag">بوابات وأسوار ودرابزين حديدية</div>
+                    <div class="hero-tag">مظلات وسلالم ولوحات إعلانية</div>
+                    <div class="hero-tag">كهرباء – تكييف – بناء وتشطيبات</div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="tel:0568484478" class="btn-primary">اتصل الآن – 0568484478</a>
+                    <a href="#services" class="btn-outline">استكشف خدماتنا بالتفصيل</a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <span>+6</span>
+                        أعوام من الخبرة في تنفيذ المشاريع
+                    </div>
+                    <div class="hero-meta-item">
+                        <span>من الفكرة</span>
+                        حتى تسليم المفتاح
+                    </div>
+                    <div class="hero-meta-item">
+                        <span>حدادة</span>
+                        وهياكل معدنية ومقاولات عامة
+                    </div>
+                </div>
+            </div>
+
+            <aside class="hero-card" aria-label="ملخص الخدمات الرئيسية">
+                <div class="hero-card-header">
+                    <div class="hero-pill">حلول متكاملة من الأساس حتى التسليم</div>
+                    <div class="hero-status">
+                        حالة المشاريع<br />
+                        <span><span class="hero-status-dot"></span> تُدار بجداول زمنية واضحة</span>
+                    </div>
+                </div>
+                <div class="hero-card-title">مع صديق العميل… مشاريعك تُبنى بثقة وتبقى بقوة</div>
+                <div class="hero-card-sub">
+                    نوفّر مزيجًا من المتانة، الدقة، والجمال في كل مشروع، مع التزام كامل بالجودة
+                    والإنجاز.
+                </div>
+                <div class="hero-list">
+                    <div class="hero-list-item">
+                        <div class="hero-list-bullet"></div>
+                        <div>خدمات حدادة وهياكل معدنية للمستودعات، البوابات، المظلات، واللوحات الإعلانية.</div>
+                    </div>
+                    <div class="hero-list-item">
+                        <div class="hero-list-bullet"></div>
+                        <div>شبكات كهرباء متكاملة، لوحات توزيع، وأنظمة إنارة داخلية وخارجية آمنة.</div>
+                    </div>
+                    <div class="hero-list-item">
+                        <div class="hero-list-bullet"></div>
+                        <div>أنظمة تكييف مركزي ووحدات منفصلة مع شبكات تهوية توفّر هواءً صحيًا دائمًا.</div>
+                    </div>
+                    <div class="hero-list-item">
+                        <div class="hero-list-bullet"></div>
+                        <div>هياكل خرسانية وأعمال تشطيب تمنح مشروعك مظهرًا متكاملًا راقيًا.</div>
+                    </div>
+                </div>
+                <div class="hero-card-footer">
+                    <div class="hero-badge-soft">جودة تُعتمد · التزام يُحترم · إنجاز يتفوّق على التوقعات</div>
+                    <div>اتصل… نصل إليك أينما كنت</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container grid-2">
+            <div class="card">
+                <div class="section-kicker">من نحن</div>
+                <h2 class="section-title" style="text-align:right; margin-bottom:8px;">
+                    الحديد أساسنا… والمشاريع مجالنا
+                </h2>
+                <p class="about-text">
+                    مؤسسة صديق العميل للمقاولات العامة تضع الحديد والهياكل المعدنية
+                    في قلب أعمالها، لتخدم مشاريع المستودعات، البوابات، المظلات،
+                    اللوحات الإعلانية، وغيرها من الأعمال المرتبطة بالهياكل المعدنية
+                    والإنشاءات.
+                </p>
+                <p class="about-text">
+                    ندعم هذه الأعمال بخدمات مساندة تشمل الكهرباء، التكييف، وأعمال
+                    المقاولات العامة، لنقدّم حلولًا متكاملة من نقطة البداية وحتى
+                    التسليم، مع إدارة دقيقة تحافظ على جودة التنفيذ ووضوح التفاصيل.
+                </p>
+                <div class="about-bullets">
+                    <div class="about-bullet">
+                        <div class="about-bullet-icon">✓</div>
+                        <div>قوّة تُعتمد في كل عنصر حديدي وهياكل معدنية عالية التحمل.</div>
+                    </div>
+                    <div class="about-bullet">
+                        <div class="about-bullet-icon">✓</div>
+                        <div>دقّة تُرى في جودة اللحام، التثبيت، والتفاصيل الإنشائية.</div>
+                    </div>
+                    <div class="about-bullet">
+                        <div class="about-bullet-icon">✓</div>
+                        <div>التزام يُحترم في المواعيد، مع وضوح في الجداول الزمنية والتسليم.</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="card">
+                    <div class="pill">
+                        <div class="pill-dot"></div>
+                        أرقام تشرح خبرتنا
+                    </div>
+                    <div class="stat-strip">
+                        <div class="stat-item">
+                            <strong>+6 أعوام</strong>
+                            خبرة عملية في الحدادة والهياكل المعدنية والمقاولات العامة.
+                        </div>
+                        <div class="stat-item">
+                            <strong>حلول متكاملة</strong>
+                            من الأعمال المعدنية إلى الكهرباء والتكييف والتشطيبات.
+                        </div>
+                        <div class="stat-item">
+                            <strong>من الفكرة</strong>
+                            إدارة وتنفيذ المشاريع حتى تسليم المفتاح أينما كان موقعك.
+                        </div>
+                    </div>
+                    <p style="font-size:0.86rem; color:#6b7280; margin-top:12px;">
+                        نحن لا نُشيّد مباني فقط، بل نترجم الأفكار إلى إنجازات،
+                        ونحوّل المخططات إلى واقع ينبض بالحياة، مع متابعة
+                        مستمرة لكل مرحلة من مراحل المشروع.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- قسم الدورات -->
-    <section id="courses" class="py-16 bg-white">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl font-bold text-center mb-12">أحدث الدورات التعليمية</h2>
-            
-            <!-- فلترة الدورات -->
-            <div class="flex flex-wrap justify-between mb-8 gap-4">
-                <div class="flex space-x-2 space-x-reverse">
-                    <button class="filter-btn active px-4 py-2 bg-white-600 text-white rounded" data-filter="all">الكل</button>
-                    <button class="filter-btn px-4 py-2 bg-green-200 rounded hover:bg-green-300" data-filter="quantitative">اختبارات كمية</button>gray
-                    <button class="filter-btn px-4 py-2 bg-green-200 rounded hover:bg-green-300" data-filter="verbal">اختبارات لفظية</button>
-                    <button class="filter-btn px-4 py-2 bg-green-200 rounded hover:bg-green-300" data-filter="courses">دورات متخصصة</button>
-                </div>
-                
-                <div class="relative">
-                    <input type="text" placeholder="ابحث عن دورة..." class="border-2 border-green-300 rounded-full py-2 px-4 pr-10 focus:outline-none focus:border-green-500 w-64">
-                    <button class="absolute right-3 top-2 text-green-500">
-                        <i class="fas fa-search"></i>
-                    </button>
-                </div>
+    <!-- Vision & Mission -->
+    <section id="vision">
+        <div class="container grid-2">
+            <div class="card">
+                <div class="section-kicker">رؤيتنا</div>
+                <h2 class="section-title" style="text-align:right; margin-bottom:8px;">
+                    رؤيتنا تلهمنا… لنكون الشريك الأول في أعمال الحدادة والهياكل المعدنية
+                </h2>
+                <p class="about-text">
+                    نطمح أن نكون الخيار الأول في أعمال الحدادة والهياكل المعدنية،
+                    وأن نرفع معايير الجودة والإنجاز في قطاع المقاولات العامة.
+                </p>
+                <p class="about-text">
+                    نؤمن أن المتانة، الدقة، والالتزام ليست شعارات تُقال،
+                    بل وعود تتحقق على أرض الواقع في كل مشروع ننجزه.
+                </p>
+                <p class="about-text">
+                    رؤيتنا… أن نصنع من الحديد بصمة تبقى، ومن المشاريع قصة نجاح تُروى.
+                </p>
             </div>
-            
-            <!-- قائمة الدورات -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="coursesContainer">
-                <!-- سيتم ملء هذه القائمة باستخدام JavaScript -->
-            </div>
-            
-            <div class="text-center mt-8">
-                <a href="#" class="inline-block px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-green-700 transition duration-300">
-                    عرض جميع الدورات <i class="fas fa-arrow-left ml-2"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم عن طويق -->
-    <section id="about" class="py-16 bg-gray-50">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-8 md:mb-0">
-                    <img src="https://placehold.co/600x400?text=عن+طويق" alt=" blob:https://www.blackbox.ai/b590bb1a-3825-4c59-9f01-2aa8ca795afc" class="rounded-lg shadow-xl">
-                </div>
-                <div class="md:w-1/2 md:pr-12">
-                    <h2 class="text-3xl font-bold mb-6">عن قنوات طويق التعليمية</h2>
-                    <p class="text-lg text-gray-700 mb-4">
-                        قنوات طويق التعليمية هي منصة رائدة في مجال التعليم الإلكتروني، تهدف إلى تقديم محتوى تعليمي متميز يساهم في تنمية المهارات ورفع المستوى المعرفي للطلاب والمهنيين.
-                    </p>
-                    <p class="text-lg text-green-700 mb-4">
-                        نقدم مجموعة متنوعة من الدورات والبرامج التدريبية في مختلف المجالات الأكاديمية والمهنية، مع التركيز على اختبارات القياس والتحصيل العلمي.
-                    </p>
-                    <p class="text-lg text-green-700 mb-6">
-                        تتميز منصتنا بفريق من المدربين والاختصاصيين ذوي الخبرة العالية، ونحرص على تقديم المحتوى بأسلوب سهل ومبسط يركز على الفهم والتحليل.
-                    </p>
-                    <div class="space-y-3">
-                        <div class="flex items-center">
-                            <div class="bg-green-100 p-2 rounded-full mr-3">
-                                <i class="fas fa-graduation-cap text-green-600"></i>
-                            </div>
-                            <span>أكثر من 50 دورة تدريبية</span>
-                        </div>
-                        <div class="flex items-center">
-                            <div class="bg-green-100 p-2 rounded-full mr-3">
-                                <i class="fas fa-chalkboard-teacher text-green-600"></i>
-                            </div>
-                            <span>فريق تدريسي متميز</span>
-                        </div>
-                        <div class="flex items-center">
-                            <div class="bg-green-100 p-2 rounded-full mr-3">
-                                <i class="fas fa-users text-green-600"></i>
-                            </div>
-                            <span>أكثر من 10,000 طالب مسجل</span>
-                        </div>
+            <div class="card">
+                <div class="section-kicker">رسالتنا</div>
+                <h2 class="section-title" style="text-align:right; margin-bottom:8px;">
+                    رسالة تُترجم إلى أعمال… وجودة تُرى في تفاصيل التنفيذ
+                </h2>
+                <p class="about-text">
+                    ننفّذ بأعلى درجات الحرفية، مدعومين بخبرة متينة وتقنيات حديثة،
+                    وإدارة دقيقة تضمن لعملائنا حلولًا حديدية ومشاريع متكاملة تصنع الفرق.
+                </p>
+                <div class="about-bullets">
+                    <div class="about-bullet">
+                        <div class="about-bullet-icon">★</div>
+                        <div><strong>جودة تُعتمد</strong> في اختيار المواد، طرق التنفيذ، وضبط الجودة.</div>
+                    </div>
+                    <div class="about-bullet">
+                        <div class="about-bullet-icon">★</div>
+                        <div><strong>التزام يُحترم</strong> في المواعيد، العقود، ومتابعة مراحل المشروع.</div>
+                    </div>
+                    <div class="about-bullet">
+                        <div class="about-bullet-icon">★</div>
+                        <div><strong>إنجاز يتفوّق على التوقعات</strong> في الشكل النهائي، المتانة، ورضا العميل.</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- قسم المميزات -->
-    <section class="py-16 bg-green">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl font-bold text-center mb-12">لماذا اختيار طويق التعليمية؟</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition duration-300">
-                    <div class="bg-blob:green-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-star text-green-600 text-2xl"></i>
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker">خدماتنا</div>
+                <h2 class="section-title">حلول متكاملة من الأساس حتى التسليم</h2>
+                <p class="section-sub">
+                    في صديق العميل، نرى الحديد ركِيزة بناء تعكس قوتنا وجودة أعمالنا،
+                    ونكمل الصورة بخدمات كهرباء، تكييف، وبناء وتشطيبات،
+                    ليحصل العميل على مشروع متكامل من نقطة البداية حتى التسليم.
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Metal & Steel -->
+                <div class="card">
+                    <div class="pill">
+                        <div class="pill-dot"></div>
+                        خدمات الحدادة والإنشاءات المعدنية
                     </div>
-                    <h3 class="text-xl font-semibold mb-3">جودة عالية</h3>
-                    <p class="text-gray-600">
-                        محتوى تعليمي متميز مصمم بأعلى المعايير وبتوجيه من خبراء متخصصين
+                    <h3 class="service-card-title">قوّة المعدن… ودقّة التنفيذ</h3>
+                    <p class="service-card-sub">
+                        حلول حدادة وهياكل معدنية تجمع بين المتانة، الدقة، والجمال
+                        لتلبية احتياجات المشاريع الكبيرة والصغيرة.
+                    </p>
+                    <ul class="service-list">
+                        <li>هياكل ومستودعات معدنية عالية التحمل لمساحات واسعة.</li>
+                        <li>بوابات وأسوار ودرابزين حديدية تجمع بين الأمان والمظهر الراقي.</li>
+                        <li>مظلات وسلالم حديدية بتصاميم مبتكرة تناسب طبيعة الموقع.</li>
+                        <li>قواعد ولوحات إعلانية للمشاريع والمطورين العقاريين.</li>
+                    </ul>
+                    <div style="margin-top:10px;">
+                        <span class="badge-soft">من الرسم الأول… حتى آخر لحام</span>
+                    </div>
+                </div>
+
+                <!-- General Contracting / MEP -->
+                <div class="card">
+                    <div class="pill">
+                        <div class="pill-dot"></div>
+                        خدمات المقاولات العامة
+                    </div>
+                    <h3 class="service-card-title">من الأعمال المعدنية… إلى البناء المتكامل</h3>
+                    <p class="service-card-sub">
+                        إلى جانب أعمال الحدادة، ندعم عملاءنا بخدمات مقاولات عامة
+                        تضمن اكتمال المشاريع من البداية حتى التسليم.
+                    </p>
+                    <ul class="service-list">
+                        <li><strong>الكهرباء والتمديدات:</strong> تنفيذ شبكات كهربائية متكاملة،
+                            لوحات توزيع رئيسية وفرعية، وأنظمة إضاءة حديثة داخلية وخارجية
+                            توفر الأمان والكفاءة.</li>
+                        <li><strong>التكييف والتهوية:</strong> تركيب أنظمة تكييف مركزي ووحدات منفصلة،
+                            مع شبكات تهوية مصممة لضمان هواء صحي وراحة مستمرة في جميع أنواع المباني.</li>
+                        <li><strong>البناء والتشطيبات:</strong> إنشاء هياكل خرسانية متينة، وأعمال
+                            تشطيب تشمل الدهانات، السيراميك، الجبس، والأرضيات لمظهر متكامل.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Project Management -->
+                <div class="card" id="management">
+                    <div class="pill">
+                        <div class="pill-dot"></div>
+                        إدارة المشاريع الكبيرة
+                    </div>
+                    <h3 class="service-card-title">ندير مشاريعك الكبيرة… بجودة تصل أينما كنت</h3>
+                    <p class="service-card-sub">
+                        نؤمن أن المشاريع الكبيرة تحتاج أكثر من مجرد تنفيذ؛ تحتاج شريكًا موثوقًا يقودها
+                        من أول فكرة حتى تسليم المفتاح.
+                    </p>
+                    <ul class="service-list">
+                        <li>وضع خطط واضحة للمراحل والجداول الزمنية.</li>
+                        <li>إدارة التكاليف بذكاء لتحقيق أفضل قيمة ممكنة.</li>
+                        <li>متابعة أعمال الحدادة، الكهرباء، التكييف، والبناء في مسار واحد متكامل.</li>
+                        <li>التزام في التسليم أينما كان موقع المشروع.</li>
+                    </ul>
+                    <div style="margin-top:10px; font-size:0.86rem; color:#4b5563;">
+                        اتصل… نصل إليك، وننجز مشروعك حيثما كان.
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-band">
+                <div class="cta-band-text">
+                    <strong>تبحث عن شريك واحد يدير لك الحديد، الكهرباء، التكييف، والبناء؟</strong><br />
+                    في صديق العميل، كل هذه الخدمات تُدار من فريق واحد بخطوات واضحة حتى التسليم.
+                </div>
+                <div class="cta-band-actions">
+                    <a href="tel:0568484478" class="cta-btn cta-btn-primary">اتصل الآن</a>
+                    <a href="#contact" class="cta-btn cta-btn-ghost">أرسل لنا تفاصيل مشروعك</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Samples -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker">نماذج توضيحية من نوعية الأعمال</div>
+                <h2 class="section-title">أعمال تعكس قوة المعدن وجمال التنفيذ</h2>
+                <p class="section-sub">
+                    هذه نماذج توضيحية تعكس نوعية الأعمال التي نقدّمها،
+                    من هياكل ومستودعات معدنية واسعة، إلى بوابات وأسوار
+                    ولوحات إعلانية تعكس هوية المشروع.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-label">هياكل ومستودعات معدنية</div>
+                    <div class="project-title">مساحات واسعة… متانة عالية… وتنفيذ دقيق</div>
+                    <p>
+                        إنشاء هياكل ومستودعات معدنية تلبي احتياجات التخزين والتشغيل
+                        للمشاريع الكبيرة، مع مراعاة الأحمال، الحركة، وطبيعة النشاط.
+                    </p>
+                    <div class="project-pill">مصانع · مخازن · مستودعات لوجستية</div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-label">بوابات وأسوار ودرابزين حديدية</div>
+                    <div class="project-title">أمان كامل… ومظهر راقٍ للموقع</div>
+                    <p>
+                        تصميم وتنفيذ بوابات وأسوار ودرابزين تجمع بين الأمان
+                        والمتانة والشكل الجمالي، لتمنح مدخلك وهوية مشروعك حضورًا مميزًا.
+                    </p>
+                    <div class="project-pill">فلل · منشآت تجارية · مجمعات</div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-label">مظلات وسلالم ولوحات إعلانية</div>
+                    <div class="project-title">تفاصيل تكمّل صورة المشروع</div>
+                    <p>
+                        تنفيذ مظلات وسلالم ولوحات إعلانية بلمسة تصميمية مدروسة
+                        تضيف للموقع قيمة عملية وجمالية في آن واحد.
+                    </p>
+                    <div class="project-pill">مداخل · مواقف · واجهات تجارية</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker">لماذا صديق العميل؟</div>
+                <h2 class="section-title">شريك يُعتمد عليه… من أول فكرة حتى التسليم</h2>
+                <p class="section-sub">
+                    نعمل بعقلية الشريك لا المورّد؛ نخطط، ننفّذ، وندير التفاصيل
+                    لتخرج أعمال الحديد والمقاولات بأعلى مستوى من الجودة والالتزام.
+                </p>
+            </div>
+
+            <div class="why-list">
+                <div class="why-item">
+                    <div class="why-title">تخصص واضح في الحدادة والهياكل المعدنية</div>
+                    <p>
+                        نضع الحديد والهياكل المعدنية في قلب أعمالنا، مع فهم عميق
+                        لمتطلبات المستودعات، البوابات، المظلات، واللوحات الإعلانية.
                     </p>
                 </div>
-                
-                <div class="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition duration-300">
-                    <div class="bg-green-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-clock text-green-600 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">مرونة في الوقت</h3>
-                    <p class="text-green-600">
-                        تعلم في أي وقت ومن أي مكان وفقًا لجدولك الشخصي
+                <div class="why-item">
+                    <div class="why-title">حلول متكاملة للمشروع</div>
+                    <p>
+                        كهرباء، تكييف، بناء، وتشطيبات في مسار واحد متكامل،
+                        بدون الحاجة لتنسيق مع أكثر من جهة تنفيذية.
                     </p>
                 </div>
-                
-                <div class="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition duration-300">
-                    <div class="bg-green-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <i class="fas fa-headset text-green-600 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">دعم فني متكامل</h3>
-                    <p class="text-green-600">
-                        فريق دعم فني متاح لمساعدتك في أي وقت ومن خلال قنوات متعددة
+                <div class="why-item">
+                    <div class="why-title">جداول زمنية واضحة</div>
+                    <p>
+                        إدارة دقيقة للمراحل، التكاليف، والوقت؛
+                        حتى تصل إلى تسليم حقيقي في الموعد المتفق عليه.
+                    </p>
+                </div>
+                <div class="why-item">
+                    <div class="why-title">جودة تواكب التطلعات</div>
+                    <p>
+                        المتانة، الدقة، والالتزام ليست شعارات؛
+                        بل هي مقياس نعتمده في تقييم كل مشروع قبل تسليمه.
+                    </p>
+                </div>
+                <div class="why-item">
+                    <div class="why-title">مرونة في مواقع التنفيذ</div>
+                    <p>
+                        نتعامل مع المشاريع أينما كانت؛
+                        اتصل… نصل إليك، وننجز مشروعك حيثما كان.
+                    </p>
+                </div>
+                <div class="why-item">
+                    <div class="why-title">متابعة من أول تواصل</div>
+                    <p>
+                        نبدأ بخطوة سهلة عبر الهاتف أو الواتساب،
+                        ثم ننتقل إلى معاينة وطرح حلول مناسبة لطبيعة مشروعك.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- صفحة الدورة المفصلة (ستظهر عند اختيار دورة) -->
-    <section id="courseDetails" class="py-16 bg-green-50 hidden">
-        <div class="container mx-auto px-6">
-            <button id="backToCourses" class="mb-6 text-green-600 hover:text-green-800">
-                <i class="fas fa-arrow-right mr-2"></i> العودة إلى الدورات
-            </button>
-            
-            <div class="flex flex-col lg:flex-row gap-8">
-                <!-- محتوى الدورة -->
-                <div class="lg:w-2/3">
-                    <div class="bg-green rounded-lg shadow-md overflow-hidden">
-                        <img id="courseDetailImage" src="https://placehold.co/800x450" alt="صورة الدورة التدريبية" class="w-full">
-                        <div class="p-6">
-                            <h2 id="courseDetailTitle" class="text-2xl font-bold mb-2"></h2>
-                            <div class="flex items-center mb-4">
-                                <div class="flex items-center text-yellow-500 mr-4">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star-half-alt"></i>
-                                    <span class="text-gray-600 ml-2">4.7</span>
-                                </div>
-                                <span class="text-gray-600"><i class="fas fa-users mr-2"></i> 245 طالب</span>
-                            </div>
-                            
-                            <h3 class="text-xl font-semibold mt-6 mb-4">عن الدورة</h3>
-                            <p id="courseDetailDescription" class="text-green-700 mb-6"></p>
-                            
-                            <h3 class="text-xl font-semibold mt-6 mb-4">ما ستتعلمه</h3>
-                            <ul id="courseDetailLearn" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-6">
-                                <!-- سيتم ملؤها بالجافاسكريبت -->
-                            </ul>
-                            
-                            <h3 class="text-xl font-semibold mt-6 mb-4">متطلبات الدورة</h3>
-                            <ul id="courseDetailRequirements" class="mb-6">
-                                <!-- سيتم ملؤها بالجافاسكريبت -->
-                            </ul>
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker">تواصل معنا</div>
+                <h2 class="section-title">مشروعك يستحق أن يبدأ بخطوة سهلة… ونحن دائمًا بالقرب منك</h2>
+                <p class="section-sub">
+                    اتصل بنا لتفاصيل مشروعك في الحدادة، الهياكل المعدنية، الكهرباء، التكييف،
+                    أو المقاولات العامة، وسنقترح عليك الحلول المناسبة من أول تواصل.
+                </p>
+            </div>
+
+            <div class="card contact-card">
+                <div class="contact-main">
+                    <p>
+                        في مؤسسة صديق العميل للمقاولات العامة، نؤمن أن الاتصال الأول هو بداية قصة
+                        نجاح لمشروع جديد. سواء كنت تخطط لمستودع معدني، بوابة، مظلة، لوحات إعلانية،
+                        أو مشروع متكامل من الأساس حتى التسليم، يمكنك الاعتماد علينا كشريك تنفيذ وإدارة.
+                    </p>
+                    <div class="contact-details">
+                        <div>
+                            <div class="contact-label">الهاتف</div>
+                            <div class="contact-value">0568484478</div>
+                            <div class="contact-pill">اتصل… نصل إليك، ونحوّل فكرتك إلى مشروع مكتمل</div>
                         </div>
                     </div>
+                    <div class="contact-cta">
+                        <a href="tel:0568484478" class="btn-primary">اتصال مباشر الآن</a>
+                        <a href="https://wa.me/966568484478" class="btn-outline">تواصل واتس اب</a>
+                    </div>
+                    <div class="contact-note">
+                        مشروعك يمكن أن يبدأ برسالة بسيطة أو مكالمة قصيرة…
+                        وبعدها نتكفل نحن بالتفاصيل.
+                    </div>
                 </div>
-                
-                <!-- لوحة الشراء -->
-                <div class="lg:w-1/3">
-                    <div class="bg-white rounded-lg shadow-md p-6 sticky top-6">
-                        <div class="text-center mb-6">
-                            <span id="courseDetailPrice" class="text-3xl font-bold text-white-600"></span>
-                            <span id="courseOldPrice" class="text-xl text-green-500 line-through mr-2"></span>
-                        </div>
-                        
-                        <button id="enrollBtn" class="w-full bg-white-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 mb-4">
-                            <i class="fas fa-shopping-cart mr-2"></i> سجل الآن
-                        </button>
-                        
-                        <div class="border-t pt-4 mb-4">
-                            <h4 class="font-semibold mb-3">تشمل هذه الدورة:</h4>
-                            <ul class="space-y-2">
-                                <li class="flex items-center">
-                                    <i class="fas fa-check text-green-500 mr-2"></i> وصول مدى الحياة
-                                </li>
-                                <li class="flex items-center">
-                                    <i class="fas fa-check text-green-500 mr-2"></i> شهادة إتمام
-                                </li>
-                                <li class="flex items-center">
-                                    <i class="fas fa-check text-green-500 mr-2"></i> دعم فني متكامل
-                                </li>
-                                <li class="flex items-center">
-                                    <i class="fas fa-check text-green-500 mr-2"></i> تحديثات مجانية
-                                </li>
-                            </ul>
-                        </div>
-                        
-                        <div class="border-t pt-4">
-                            <h4 class="font-semibold mb-3">شارك هذه الدورة</h4>
-                            <div class="flex justify-center space-x-3">
-                                <a href="#" class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center hover:bg-green-200">
-                                    <i class="fab fa-twitter"></i>
-                                </a>
-                                <a href="#" class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center hover:bg-green-200">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                                <a href="#" class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center hover:bg-green-200">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="#" class="w-10 h-10
+                <aside class="contact-side">
+                    <h3>مؤسسة صديق العميل للمقاولات العامة</h3>
+                    <p>
+                        حدادة وهياكل معدنية · مستودعات · بوابات وأسوار · مظلات وسلالم · قواعد ولوحات إعلانية ·
+                        كهرباء وتمديدات · تكييف وتهوية · بناء وتشطيبات · إدارة مشاريع كبيرة.
+                    </p>
+                    <p style="margin-top:8px;">
+                        <strong>شعارنا:</strong> نُتقن التفاصيل… ونلتزم بالتسليم.
+                    </p>
+                    <p style="margin-top:6px; font-size:0.8rem; color:#9ca3af;">
+                        هذه الصفحة التعريفية مستخلصة من بروفايل المؤسسة،
+                        وتعرض خدماتها ورؤيتها ورسالتها بشكل مبسّط وواضح للعميل.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="foot-inner">
+            © جميع الحقوق محفوظة لمؤسسة <span>صديق العميل للمقاولات العامة</span> –
+            حدادة وهياكل معدنية ومقاولات عامة من الأساس حتى التسليم.
+        </div>
+    </footer>
+</body>
+</html>
